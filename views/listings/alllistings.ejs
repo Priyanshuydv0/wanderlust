@@ -1,0 +1,239 @@
+<% layout("/layout/boilerplate") %>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .filters {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .filter {
+            margin-right: 2.5rem;
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        .filter:hover {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+        .border {
+            margin-left: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid black;
+            border-radius: 5px;
+            height: 2rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .with_tax {
+            display: none;
+        }
+
+        .form-check-input {
+            cursor: pointer;
+        }
+
+        .filter-dropdown {
+            display: none;
+        }
+
+        @media (max-width: 1440px) {
+            .filter-dropdown {
+                display: flex;
+             
+                width: 100%;
+                justify-content: space-evenly;
+                align-items: center;
+                padding: 2rem;
+            }
+
+            .filters {
+                display: none;
+            }
+
+            .filter-dropdown>.border {
+                box-sizing: border-box;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 8rem;
+                border: none;
+                height: 2rem;
+                margin-top: 1.2rem;
+            }
+
+            .filter-dropdown .form-switch.tax-toggle {
+                display: flex;
+                flex-direction: column;
+                
+                align-items: center;
+                gap: 0.1rem;
+                /* spacing between checkbox and text */
+            }
+
+            .filter-dropdown .form-switch.tax-toggle label {
+                white-space: nowrap;
+               margin-right:2rem ;
+            }
+        }
+    </style>
+
+    <body>
+        <div class="filter-dropdown ">
+            <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    Dropdown button
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="/listings/filter/trending"><i
+                                class="fa-solid fa-fire"></i>trending</a></li>
+                    <li><a class="dropdown-item" href="/listings/filter/rooms"><i
+                                class="fa-solid fa-house"></i>rooms</a></li>
+                    <li><a class="dropdown-item" href="/listings/filter/iconic-cities"><i
+                                class="fa-solid fa-building"></i>iconic-cities</a></li>
+                    <li><a class="dropdown-item" href="/listings/filter/mountains"><i
+                                class="fa-solid fa-mountain"></i>mountains</a></li>
+                    <li><a class="dropdown-item" href="/listings/filter/castels"><i
+                                class="fa-solid fa-gopuram"></i>castels</a></li>
+                    <li><a class="dropdown-item" href="/listings/filter/pools"><i
+                                class="fa-solid fa-person-swimming"></i>pools</a></li>
+                    <li><a class="dropdown-item" href="/listings/filter/campaign"><i
+                                class="fa-solid fa-campground"></i>campaign</a></li>
+                    <li><a class="dropdown-item" href="/listings/filter/farms"><i class="fa-solid fa-cow"></i>farms</a>
+                    </li>
+                    <li><a class="dropdown-item" href="/listings/filter/arctic"><i
+                                class="fa-solid fa-snowflake"></i>arctic</a></li>
+                    <li><a class="dropdown-item" href="/listings/filter/domes"><i
+                                class="fa-solid fa-landmark-dome"></i>domes</a></li>
+                    <li><a class="dropdown-item" href="/listings/filter/boat"><i
+                                class="fa-solid fa-sailboat"></i>boat</a></li>
+                </ul>
+            </div>
+            <div class="border ">
+                <div class="form-check form-switch tax-toggle">
+                    <input class="form-check-input tax-switch" type="checkbox">
+                    <label class="form-check-label text-align-center">show with taxes</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters container  width-100 ">
+            <a href="/listings/filter/trending">
+                <div class="filter"><i class="fa-solid fa-fire"></i>
+                    <p>Trending</p>
+                </div>
+            </a>
+            <a href="/listings/filter/rooms">
+                <div class="filter"><i class="fa-solid fa-house"></i>
+                    <p>Rooms</p>
+                </div>
+            </a>
+            <a href="/listings/filter/iconic-cities">
+                <div class="filter"><i class="fa-solid fa-building"></i>
+                    <p>Iconic-cities</p>
+                </div>
+            </a>
+            <a href="/listings/filter/mountains">
+                <div class="filter"><i class="fa-solid fa-mountain"></i>
+                    <p>Mountains</p>
+                </div>
+            </a>
+            <a href="/listings/filter/castels">
+                <div class="filter"><i class="fa-solid fa-gopuram"></i>
+                    <p>Castels</p>
+                </div>
+            </a>
+            <a href="/listings/filter/pools">
+
+                <div class="filter"><i class="fa-solid fa-person-swimming"></i>
+                    <p>Pools</p>
+                </div>
+            </a>
+            <a href="/listings/filter/campaign">
+                <div class="filter"><i class="fa-solid fa-campground"></i>
+                    <p>Campaign</p>
+                </div>
+
+            </a>
+            <a href="/listings/filter/farms">
+
+                <div class="filter"><i class="fa-solid fa-cow"></i>
+                    <p>Farms</p>
+                </div>
+            </a>
+            <a href="/listings/filter/arctic">
+
+                <div class="filter"><i class="fa-solid fa-snowflake"></i>
+                    <p>Arctic</p>
+                </div>
+            </a>
+            <a href="/listings/filter/domes">
+
+                <div class="filter"><i class="fa-solid fa-landmark-dome"></i>
+                    <p>Domes</p>
+                </div>
+            </a>
+            <a href="/listings/filter/boat">
+
+                <div class="filter"><i class="fa-solid fa-sailboat"></i>
+                    <p>Boat</p>
+                </div>
+            </a>
+            <div class="border">
+                <div class="form-check form-switch">
+                    <input class="form-check-input  tax-switch" type="checkbox" role="switch" id="switchCheckDefault">
+                    <label class="form-check-label" for="switchCheckDefault">show with taxes</label>
+                </div>
+            </div>
+
+        </div>
+        <div class="container d-flex flex-wrap width-100  gap-5 all-listing-cont">
+            <% for(let listing of alllistings){%>
+                <a href="/listings/<%= listing.id %>">
+                    <div class="card mt-4 all-listing-card" style="width: 18rem;">
+                        <img class="card-img-top all-listing-img" src="<%= listing.image.url %>" alt="">
+                        <div class="card-img-overlay">
+
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text"><b>
+                                    <%=listing.title %>
+                                </b> <br>
+                                &#8377; <%= listing.price.toLocaleString("en-IN")%>/night <span class="with_tax"><b>+18%
+                                            gst</b></span>
+                            </p>
+                        </div>
+                    </div>
+                </a>
+                <% } %>
+        </div>
+
+    </body>
+
+    <script>
+        const taxes = document.querySelectorAll(".with_tax");
+        const switches = document.querySelectorAll(".tax-switch");
+
+        switches.forEach(s => {
+            s.addEventListener("change", () => {
+                taxes.forEach(tax => {
+                    tax.style.display = s.checked ? "inline" : "none";
+                });
+            });
+        });
+
+    </script>

@@ -1,0 +1,27 @@
+html,body{
+    overflow-x: hidden !important;
+}
+
+.all-listing-img{
+    height: 12rem;
+    width: 100%;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+}
+.card{
+    border-radius: 1rem;
+}
+.card-img-overlay{
+    opacity: 0;
+}
+.all-listing-card:hover{
+    opacity: 0.8;
+}
+
+.all-listing-cont{
+    display: flex;
+    justify-content: center;
+  
+    
+}
+

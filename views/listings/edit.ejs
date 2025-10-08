@@ -1,0 +1,79 @@
+
+<% layout("/layout/boilerplate") %>
+
+ <body class="">
+        <div class="row">
+            <div class="col-8 offset-2">
+                <br>
+                <h2 class="text-center">Edit listing</h2>
+                <form class="needs-validation" enctype="multipart/form-data" novalidate  method="POST" action="/listings/<%= place.id %>/edit?_method=PUT">
+
+                    <div class="mb-2">
+                        <label class="form-label" for="title">Title</label>
+                        <input name="title" value="<%= place.title %>" class="form-control" id="title" name="title" type="text" placeholder="enter title" required>
+                        <div class="invalid-feedback"> please enter a valid title</div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="desc">Description</label>
+                        <textarea name="description" required  class="form-control" id="desc" placeholder="enter description"
+                            name="description"><%= place.description %></textarea>
+                            <div class="invalid-feedback"> please enter a valid description</div>
+                    </div>
+                    
+                    <select name="category" class="form-select" aria-label="Default select example" required>
+                        <option selected>edit category</option>
+                        <option value="rooms">rooms</option>
+                        <option value="iconic cities">iconic cities</option>
+                        <option value="mountains">mountains</option>
+                        <option value="castels">castels</option>
+                        <option value="pools">pools</option>
+                        <option value="campaign">campaign</option>
+                        <option value="farms">farms</option>
+                        <option value="arctic">arctic</option>
+                        <option value="domes">domes</option>
+                        <option value="boat">boat</option>
+                     
+                    </select>
+
+                    <div class="row">
+                         <div class="mb-2 col-md-4">
+                        <label class="form-label" for="price">Price</label>
+                        <input name="price" value="<%= place.price %>" class="form-control" placeholder="enter price" type="number" name="price" id="price" required>
+                        <div class="invalid-feedback"> please enter a valid price</div>
+                    </div>
+                    <div class="mb-2 col-md-8">
+                        <label class="form-label" for="country">Country</label>
+                        <input name="country"  value=  " <%= place.country %>" class="form-control" id="country" placeholder="enter country" name="country" type="text" required>
+                        <div class="invalid-feedback"> please enter a valid country</div>
+                    </div>
+                    </div>
+                   
+
+                    <div class="mb-2">
+                        <label class="form-label" for="location">Location</label>
+                        <textarea name="location" required  class="form-control" id="location" name="location" placeholder="enter location"
+                            type="text"> <%= place.location %></textarea>
+                         <div class="invalid-feedback"> please enter a valid location</div>
+
+                    </div>
+                    <div class="mb-2">
+                        <img width="250" src="<%=originalImage %>" alt="">
+                    </div>
+
+
+                    <div class="mb-2">
+                        <label class="form-label" for="image">Image</label>
+                        <input name="url" class="form-control" id="image" name="url" placeholder="enter image url" type="file">
+                        <div class="invalid-feedback"> please add a valid image </div>
+                    </div>
+
+                      <button class="btn-edit" type="submit">submit</button>
+                      <br>
+
+                </form>
+            </div>
+        </div>
+
+
+
+    </body>

@@ -1,0 +1,26 @@
+.footer{
+    width: 100vw;
+    height: 15vh;
+    background-color: rgb(216, 219, 222);
+
+}
+.fa-solid {
+    margin-right: 0.5rem;
+}
+.rupee{
+    margin-left: 0.5rem;
+}
+.socials{
+    margin-left: 1.2rem;
+    
+}
+.last ul {
+    list-style: none;
+}
+a {
+  text-decoration: none; 
+  color: inherit;         
+}
+a:hover{
+    text-decoration: underline;
+}

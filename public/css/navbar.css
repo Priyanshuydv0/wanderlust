@@ -1,0 +1,45 @@
+/* Navbar and general layout styles */
+
+body, html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.navbar {
+  background-color: #fff;
+  z-index: 1020; /* ensures it stays above content */
+}
+
+.fa-compass {
+  color: red;
+  font-size: 2rem;
+  margin-left: 1rem;
+}
+
+.nav-link {
+  color: #222222;
+  font-size: 1rem;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+  text-decoration-color: red;
+}
+
+.container-boiler {
+  flex: 1;             /* fills remaining space */
+  padding: 1rem 0;     /* optional spacing */
+}
+
+/* Footer styling */
+footer {
+  background-color: #f8f9fa;
+  padding: 1rem 0;
+}

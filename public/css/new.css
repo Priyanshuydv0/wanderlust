@@ -1,0 +1,23 @@
+.btn-primary{
+    width: 5rem;
+    height: auto;
+    margin-left: 1rem;
+    background-color: red;
+    border: none;
+    color: white;
+}
+/* edit page */
+.btn-edit{
+    background-color: red;
+    color: white;
+    border: none;
+}
+/* show page */
+.show-img{
+ height: 30vh;
+}
+.card{
+    border: none;
+    padding-left: 0;
+    padding-right: 0;
+}
