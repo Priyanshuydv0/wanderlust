@@ -35,20 +35,24 @@ const User=require("./models/user.js");
 
 
 let dbUrl=process.env.ATLAS_DB_URL;
+
 main().then(() => {
     console.log("connection to db successful");
 })
     .catch(err => console.log(err));
 
 async function main() {
-    await mongoose.connect(dbUrl);
+    await mongoose.connect(dbUrl, {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+});;
 
 
 }
 const store=mongoStore.create({
     mongoUrl:dbUrl,
     crypto:{
-        secret:process.env.SECRET,
+        secret:process.env.SECRTE,
     },
     touchAfter:24*3600
 });
@@ -58,7 +62,7 @@ store.on("error",()=>{
 })
 const cookieOptions = {
     store,
-    secret: process.env.SECRET,
+    secret: process.env.SECRTE,
     resave: false,
     saveUninitialized: true,
     cookie: {
