@@ -10,7 +10,7 @@ module.exports.signupPost=async(req,res)=>{
     const{username,email,password}=req.body;
     const newuser=new user({email,username});//Create a new user object with email + username.
     const registeruser=await user.register(newuser,password);//Use passport-local-mongoose’s .register() to hash the password and save the user to the database
-    req.login(registeruser,(err)=>{
+    req.login(registeruser,(err)=>{//Its purpose is to establish a login session for a user without requiring them to manually call passport.authenticate() again.
         if(err){
             return next(err);
         }

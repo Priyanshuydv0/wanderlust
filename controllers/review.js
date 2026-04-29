@@ -4,7 +4,7 @@ module.exports.reviewPost=async(req,res)=>{
     let {id}=req.params;
     let olisting= await listing.findById(id);
     let newReview=new review(req.body.review);
-    console.log(newReview.raring)
+   
     newReview.author=req.user._id;
     console.log(newReview);
      await newReview.save();

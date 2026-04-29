@@ -23,7 +23,7 @@ const listingRouter = require("./routes/listing.js");
 const userRouter = require("./routes/user.js");
 
 const session = require("express-session");
-const mongoStore=require("connect-mongo");
+const mongoStore=require("connect-mongo"); //It allows Express sessions to be stored in MongoDB instead of memory.
 app.use(methodOverride('_method'));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
@@ -34,7 +34,7 @@ const User=require("./models/user.js");
 
 
 
-let dbUrl=process.env.ATLAS_DB_URL;
+let dbUrl=process.env.ATLAS_DB_URL
 
 main().then(() => {
     console.log("connection to db successful");
