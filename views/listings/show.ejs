@@ -1,142 +1,195 @@
 <% layout("/layout/boilerplate") %>
 
+<h3 class="text-center mt-2">
+    <%= place.title %>
+</h3>
 
+<div class="row">
+    <div class="col-8 offset-2">
+        <div class="card mb-3 mt-3">
 
-
-
-
-    <h3 class="text-center mt-2">
-        <%= place.title %>
-    </h3>
-    <div class="row">
-        <div class="col-8 offset-2">
-            <div class="card mb-3 mt-3">
-                <div class="row">
-                    <div class="col-6 offset-3">
-                        <img class="card-img-top show-img all-listing-img"
-                            src="<%= place.image && place.image.url 
-        ? place.image.url 
-        : 'https://plus.unsplash.com/premium_photo-1676321046262-4978a752fb15?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y296eSUyMGhvbWV8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000' %>"
-                            alt="Card image cap">
-
-                    </div>
-
-                </div>
-                <div class="row">
-                    <div class="col-6 offset-3">
-                        <div class="card-body">
-
-                            <p class="card-text">
-                            <h6> owned by <%= place.owner.username %>
-                            </h6>
-                            <%= place.description %> <br>
-                                <%= place.location %> <br>
-                                    <%= place.country %> <br>
-                                        &#8377; <%= place.price.toLocaleString("en-IN")%>
-                                            </p>
-
-                                            <div class="btns width-100 d-flex justify-content-start gap-3">
-
-                                                <a class="btn btn-outline-primary "
-                                                    href="/listings/<%= place.id %>/edit">edit</a>
-                                                <form method="POST"
-                                                    action="/listings/<%= place.id %>/delete?_method=DELETE">
-                                                    <button class="btn btn-outline-danger ">delete</button>
-                                                </form>
-
-
-                                            </div>
-
-                        </div>
-
-                    </div>
-                </div>
-
-
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-6 offset-4">
-            <% if(currUser){%>
-                <h3>leave a review</h3>
-                <form class="needs-validation" novalidate method="post" action="/listings/<%= place.id %>/reviews">
-
-
-
-
-                    <!-- Change starability-basic to different class to see animations. -->
-                    <fieldset class="starability-slot">
-
-                        <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked
-                            aria-label="No rating." />
-
-                        <input type="radio" id="rate1" name="review[rating]" value="1" />
-                        <label for="rate1">1 star.</label>
-
-                        <input type="radio" id="rate2" name="review[rating]" value="2" />
-                        <label for="rate2">2 stars.</label>
-
-                        <input type="radio" id="rate3" name="review[rating]" value="3" />
-                        <label for="rate3">3 stars.</label>
-
-                        <input type="radio" id="rate4" name="review[rating]" value="4" />
-                        <label for="rate4">4 stars.</label>
-
-                        <input type="radio" id="rate5" name="review[rating]" value="5" />
-                        <label for="rate5">5 stars.</label>
-
-                        <span class="starability-focus-ring"></span>
-                    </fieldset>
-                    <label class="form-label" for="comments">comment</label> <br>
-                    <textarea required class="form-control" name="review[comment]" id="comments"></textarea>
-                    <div class="invalid-feedback">please enter comment</div>
-                    <br>
-                    <button type="submit" class=" btn btn-outline-dark">submit</button>
-                </form>
-
-                <% } %>
-
-        </div>
-    </div>
-    <hr>
-    <div class="map d-flex width-100 justify-content-center">
-        <div id="map" style="height: 300px; width: 400px;"
-            data-lat="<%= place.geometry ? place.geometry.coordinates[1] : 0 %>"
-            data-lng="<%= place.geometry ? place.geometry.coordinates[0] : 0 %>" data-title="<%= place.title %>"></div>
-    </div>
-
-    <hr>
-    <div class="row ">
-        <div class="class col-8 offset-2 text-center ">
             <div class="row">
-                <% for( let review of place.reviews){ %>
-                    <div class="card col-4 p-2 m-0" style="width: 12rem;">
-                        <div class="card-body p-1 border">
-                            <h5 class="card-title p-0 m-0">
-                                <%= review.author.username %>
-                            </h5>
-                            <p class="card-text p-0 m-0">
-                                <%= review.comment %>
-                            </p>
-                            <p class="starability-result" data-rating="<%= review.rating %>">
+                <div class="col-6 offset-3">
+                    <img
+                        class="card-img-top show-img all-listing-img"
+                        src="<%= place.image && place.image.url
+                            ? place.image.url
+                            : 'https://plus.unsplash.com/premium_photo-1676321046262-4978a752fb15?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y296eSUyMGhvbWV8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000' %>"
+                        alt="Card image cap"
+                    >
+                </div>
+            </div>
 
-                            </p>
+            <div class="row">
+                <div class="col-6 offset-3">
+                    <div class="card-body">
+                        <p class="card-text">
+                            <h6>Owned by <%= place.owner.username %></h6>
+
+                            <%= place.description %> <br>
+                            <%= place.location %> <br>
+                            <%= place.country %> <br>
+                            &#8377; <%= place.price.toLocaleString("en-IN") %>
+                        </p>
+
+                        <div class="btns width-100 d-flex justify-content-start gap-3">
+
                             <% if (currUser) { %>
-                                <form method="POST" action="/listings/<%= place.id %>/review/<%= review.id %>">
-                                    <input type="hidden" name="_method" value="DELETE">
-                                    <button class="btn btn-sm btn-outline-dark">Delete</button>
-                                </form>
-                                <% } %>
+                                <a
+                                    class="btn btn-success"
+                                    href="/listings/<%= place.id %>/book"
+                                >
+                                    Book this place
+                                </a>
+                            <% } else { %>
+                                <a class="btn btn-success" href="/login">
+                                    Login to book
+                                </a>
+                            <% } %>
+
+                            <a
+                                class="btn btn-outline-primary"
+                                href="/listings/<%= place.id %>/edit"
+                            >
+                                Edit
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="/listings/<%= place.id %>/delete?_method=DELETE"
+                            >
+                                <button class="btn btn-outline-danger">
+                                    Delete
+                                </button>
+                            </form>
+
                         </div>
-
                     </div>
-
-                    <% } %>
-
-
+                </div>
             </div>
 
         </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-6 offset-4">
+
+        <% if (currUser) { %>
+            <h3>Leave a review</h3>
+
+            <form
+                class="needs-validation"
+                novalidate
+                method="POST"
+                action="/listings/<%= place.id %>/reviews"
+            >
+                <fieldset class="starability-slot">
+                    <input
+                        type="radio"
+                        id="no-rate"
+                        class="input-no-rate"
+                        name="review[rating]"
+                        value="1"
+                        checked
+                        aria-label="No rating."
+                    >
+
+                    <input type="radio" id="rate1" name="review[rating]" value="1">
+                    <label for="rate1">1 star.</label>
+
+                    <input type="radio" id="rate2" name="review[rating]" value="2">
+                    <label for="rate2">2 stars.</label>
+
+                    <input type="radio" id="rate3" name="review[rating]" value="3">
+                    <label for="rate3">3 stars.</label>
+
+                    <input type="radio" id="rate4" name="review[rating]" value="4">
+                    <label for="rate4">4 stars.</label>
+
+                    <input type="radio" id="rate5" name="review[rating]" value="5">
+                    <label for="rate5">5 stars.</label>
+
+                    <span class="starability-focus-ring"></span>
+                </fieldset>
+
+                <label class="form-label" for="comments">Comment</label>
+                <br>
+
+                <textarea
+                    required
+                    class="form-control"
+                    name="review[comment]"
+                    id="comments"
+                ></textarea>
+
+                <div class="invalid-feedback">
+                    Please enter comment
+                </div>
+
+                <br>
+
+                <button type="submit" class="btn btn-outline-dark">
+                    Submit
+                </button>
+            </form>
+        <% } %>
 
     </div>
+</div>
+
+<hr>
+
+<div class="map d-flex width-100 justify-content-center">
+    <div
+        id="map"
+        style="height: 300px; width: 400px;"
+        data-lat="<%= place.geometry ? place.geometry.coordinates[1] : 0 %>"
+        data-lng="<%= place.geometry ? place.geometry.coordinates[0] : 0 %>"
+        data-title="<%= place.title %>"
+    ></div>
+</div>
+
+<hr>
+
+<div class="row">
+    <div class="class col-8 offset-2 text-center">
+        <div class="row">
+
+            <% for (let review of place.reviews) { %>
+                <div class="card col-4 p-2 m-0" style="width: 12rem;">
+                    <div class="card-body p-1 border">
+
+                        <h5 class="card-title p-0 m-0">
+                            <%= review.author.username %>
+                        </h5>
+
+                        <p class="card-text p-0 m-0">
+                            <%= review.comment %>
+                        </p>
+
+                        <p
+                            class="starability-result"
+                            data-rating="<%= review.rating %>"
+                        ></p>
+
+                        <% if (currUser) { %>
+                            <form
+                                method="POST"
+                                action="/listings/<%= place.id %>/review/<%= review.id %>"
+                            >
+                                <input type="hidden" name="_method" value="DELETE">
+
+                                <button class="btn btn-sm btn-outline-dark">
+                                    Delete
+                                </button>
+                            </form>
+                        <% } %>
+
+                    </div>
+                </div>
+            <% } %>
+
+        </div>
+    </div>
+</div>

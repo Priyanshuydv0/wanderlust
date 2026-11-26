@@ -1,0 +1,48 @@
+<% layout("/layout/boilerplate") %>
+
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <h2>Book <%= listing.title %></h2>
+    <p class="text-muted"><%= listing.location %>, <%= listing.country %></p>
+    <p><b>₹<%= listing.price %></b> per night</p>
+
+    <form action="/listings/<%= listing._id %>/bookings" method="POST">
+      <div class="mb-3">
+        <label for="checkIn" class="form-label">Check-in</label>
+        <input
+          type="date"
+          id="checkIn"
+          name="booking[checkIn]"
+          class="form-control"
+          required
+        >
+      </div>
+
+      <div class="mb-3">
+        <label for="checkOut" class="form-label">Check-out</label>
+        <input
+          type="date"
+          id="checkOut"
+          name="booking[checkOut]"
+          class="form-control"
+          required
+        >
+      </div>
+
+      <div class="mb-3">
+        <label for="guests" class="form-label">Guests</label>
+        <input
+          type="number"
+          id="guests"
+          name="booking[guests]"
+          class="form-control"
+          min="1"
+          value="1"
+          required
+        >
+      </div>
+
+      <button class="btn btn-dark">Confirm booking — Pay at property</button>
+    </form>
+  </div>
+</div>

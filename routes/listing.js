@@ -10,6 +10,7 @@ const controllListing=require("../controllers/listing.js");
 const{storage}=require("../cloudinary.js")
 const multer=require("multer");
 const upload = multer({ storage });
+const bookingController= require("../controllers/booking.js")
 
 
 // joi validation for listing
@@ -35,8 +36,8 @@ router.route("/new")
 
 
 router.route("/:id/edit")
-    .get( isLoggedIn, isAuthorized, wrapAsync(controllListing.editGet))
-    .put( isLoggedIn, isAuthorized,upload.single("url"), validateListings, wrapAsync(controllListing.editPut));
+    .get( isLoggedIn, wrapAsync(isAuthorized), wrapAsync(controllListing.editGet))
+    .put( isLoggedIn, wrapAsync(isAuthorized),upload.single("url"), validateListings, wrapAsync(controllListing.editPut));
 
 
 
@@ -44,5 +45,30 @@ router.get("/:id/", wrapAsync(controllListing.showListing));
 
 // listing delete route
 router.delete("/:id/delete", isLoggedIn, isAuthorized, wrapAsync(controllListing.deleteListing));
+
+// Booking form: user selects dates and checks availability.
+router.get(
+  "/:id/book",
+  isLoggedIn,
+  wrapAsync(bookingController.showBookingForm)
+);
+
+// Final booking request: creates the booking transaction.
+router.post(
+  "/:id/bookings",
+  isLoggedIn,
+  wrapAsync(bookingController.createBooking)
+);
+
+router.get(
+    "/bookings/history",
+    isLoggedIn,
+    wrapAsync(bookingController.myBookings)
+)
+router.delete(
+    "/bookings/:id/cancel",
+    isLoggedIn,
+    wrapAsync(bookingController.myBookings)
+)
 
 module.exports = router;
